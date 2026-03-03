@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<h2>Admin Dashboard</h2>
+
+<div class="summary">
+  <p>Total Events: <span id="eventsCount"></span></p>
+  <p>Total Members: <span id="membersCount"></span></p>
+  <p>Total Feedback: <span id="feedbackCount"></span></p>
+</div>
+
+<h3>Pending Users</h3>
+<div id="pendingUsers"></div>
+
+<h3>Create Announcement</h3>
+<form action="/create-announcement" method="post">
+  <textarea name="message" required></textarea>
+  <button type="submit">Post</button>
+</form>
+
+<a href="/logout">Logout</a>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const pendingUsersDiv = document.getElementById("pendingUsers");
+
+  // Fetch pending members
+  function loadPendingMembers() {
+    fetch("/get-pending-members")
+      .then(res => res.json())
+      .then(members => {
+        if (members.length === 0) {
+          pendingUsersDiv.innerHTML = "<p>No pending members</p>";
+          return;
+        }
+
+        pendingUsersDiv.innerHTML = members.map(member => `
+          <div style="border:1px solid #ccc;padding:10px;margin-bottom:5px;">
+            <p><strong>Name:</strong> ${member.name}</p>
+            <p><strong>Email:</strong> ${member.email}</p>
+            <button onclick="approveMember(${member.user_id})">Approve</button>
+          </div>
+        `).join("");
+      })
+      .catch(err => {
+        pendingUsersDiv.innerHTML = "<p>Error loading pending members</p>";
+        console.error(err);
+      });
+  }
+
+  // Approve member
+  window.approveMember = function(userId) {
+    if(!confirm("Are you sure you want to approve this member?")) return;
+
+    fetch("/approve-member", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ user_id: userId })
+    })
+    .then(res => res.json())
+    .then(data => {
+      if(data.success){
+        alert(data.message);
+        loadPendingMembers(); // refresh list
+      } else {
+        alert("Failed to approve member");
+      }
+    })
+    .catch(err => console.error(err));
+  }
+
+  // Initial load
+  loadPendingMembers();
+});
+</script>
+</body>
+</html>

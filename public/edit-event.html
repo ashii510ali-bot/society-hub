@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Edit Event</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<h2>Edit Event</h2>
+
+<form action="/edit-event" method="post" enctype="multipart/form-data">
+
+  <input type="hidden" name="event_id" id="event_id">
+
+  <label>Title</label>
+  <input type="text" name="title" required>
+
+  <label>Venue</label>
+  <input type="text" name="venue" required>
+
+  <label>Date</label>
+  <input type="date" name="date" required>
+
+  <label>Description</label>
+  <textarea name="description" required></textarea>
+
+  <label>New Poster (Optional)</label>
+  <input type="file" name="poster">
+
+  <label>Max Participants</label>
+  <input type="number" name="max_participants" required>
+
+  <button type="submit">Update Event</button>
+
+</form>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+document.getElementById("event_id").value = params.get("event_id");
+</script>
+
+</body>
+</html>

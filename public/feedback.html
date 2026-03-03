@@ -1,0 +1,31 @@
+<div class="container">
+  <h2>Event Feedback</h2>
+
+  <p id="successMessage" style="color:green;"></p>
+
+  <form action="/feedback" method="post">
+    <input type="hidden" name="event_id" id="event_id">
+
+    <label>Rating (1-5)</label>
+    <input type="number" name="rating" min="1" max="5" required>
+
+    <label>Comment</label>
+    <textarea name="comment" required></textarea>
+
+    <button type="submit">Submit</button>
+  </form>
+</div>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const eventId = params.get("event_id");
+  const success = params.get("success");
+
+  document.getElementById("event_id").value = eventId;
+
+  if(success){
+    const msgDiv = document.getElementById("successMessage");
+    msgDiv.textContent = success;
+    setTimeout(()=>{ msgDiv.textContent = ""; }, 4000);
+  }
+</script>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Create Event</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="container">
+  <h2>Create New Event</h2>
+
+  <div id="successMessage" style="color:green;font-weight:bold;margin-bottom:10px;"></div>
+
+  <form action="/create_event" method="post" enctype="multipart/form-data">
+    <label>Event Title</label>
+    <input type="text" name="title" required>
+
+    <label>Venue</label>
+    <input type="text" name="venue" required>
+
+    <label>Date</label>
+    <input type="date" name="date" required>
+
+    <label>Time</label>
+    <input type="time" name="time" required>
+
+    <label>Description</label>
+    <textarea name="description" required></textarea>
+
+    <label>Poster</label>
+    <input type="file" name="poster" accept="image/*">
+
+    <button type="submit">Create Event</button>
+  </form>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const params = new URLSearchParams(window.location.search);
+  const message = params.get("success");
+  if (message) {
+    const msgDiv = document.getElementById("successMessage");
+    msgDiv.textContent = message;
+    setTimeout(()=>{ msgDiv.textContent=""; },3000);
+  }
+});
+</script>
+</body>
+</html>

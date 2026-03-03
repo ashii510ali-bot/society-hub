@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/validation.js" defer></script>
+</head>
+<body>
+
+<div class="container">
+  <h2>SocietyHub Login</h2>
+
+  <form action="/login" method="post">
+
+    <label>Email</label>
+    <input type="email" name="email" required>
+
+    <label>Password</label>
+    <input type="password" name="password" required>
+
+    <label>Role</label>
+    <select name="role" required>
+      <option value="">Select</option>
+      <option>Admin</option>
+      <option>Society Leader</option>
+      <option>Member</option>
+    </select>
+
+    <button type="submit">Login</button>
+
+    <p>Don’t have account? <a href="register.html">Register</a></p>
+
+  </form>
+</div>
+
+</body>
+</html>

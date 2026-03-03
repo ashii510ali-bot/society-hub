@@ -1,0 +1,388 @@
+/* ===============================
+   SOCIETYHUB - COMPLETE UI DESIGN
+================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: linear-gradient(to right, #eef2f7, #d9e2ec);
+  min-height: 100vh;
+  padding: 20px;
+  color: #333;
+}
+
+/* ===============================
+   NAVBAR (If you add later)
+================================= */
+.navbar {
+  background: #1e3a8a;
+  color: white;
+  padding: 15px 25px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* ===============================
+   HEADINGS
+================================= */
+h1, h2, h3 {
+  margin-bottom: 15px;
+  color: #1e293b;
+}
+
+/* ===============================
+   DASHBOARD CONTAINER
+================================= */
+.dashboard-container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* ===============================
+   CARD DESIGN (Universal)
+================================= */
+.card {
+  background: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  box-shadow: 0px 4px 15px rgba(0,0,0,0.08);
+  transition: 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0px 6px 20px rgba(0,0,0,0.12);
+}
+
+.card h4 {
+  margin-bottom: 8px;
+}
+
+.card p {
+  margin: 6px 0;
+}
+
+.card small {
+  color: gray;
+}
+
+/* ===============================
+   EVENT POSTER
+================================= */
+.card img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  margin-top: 10px;
+  border-radius: 8px;
+}
+
+/* ===============================
+   ROLE COLORS
+================================= */
+#announcements .card {
+  border-left: 6px solid #22c55e;
+}
+
+#membersList .card {
+  border-left: 6px solid #3b82f6;
+}
+
+#leaderEvents .card {
+  border-left: 6px solid #f59e0b;
+}
+
+#events .card {
+  border-left: 6px solid #8b5cf6;
+}
+
+/* ===============================
+   FORMS
+================================= */
+form {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0px 4px 15px rgba(0,0,0,0.08);
+  margin-bottom: 25px;
+  max-width: 500px;
+}
+
+label {
+  display: block;
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  outline: none;
+  transition: 0.3s;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 4px rgba(59,130,246,0.3);
+}
+
+textarea {
+  resize: none;
+}
+
+/* ===============================
+   BUTTONS
+================================= */
+button {
+  background: #1e40af;
+  color: white;
+  padding: 10px 16px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: 600;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+.delete-btn {
+  background: #dc2626;
+}
+
+.delete-btn:hover {
+  background: #b91c1c;
+}
+
+/* ===============================
+   LINKS
+================================= */
+a {
+  text-decoration: none;
+  color: #2563eb;
+  font-weight: 600;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ===============================
+   SUMMARY BOXES (Dynamic Summary)
+================================= */
+.summary-container {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.summary-box {
+  flex: 1;
+  min-width: 200px;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0px 4px 15px rgba(0,0,0,0.08);
+}
+
+.summary-box h3 {
+  font-size: 28px;
+  margin-bottom: 5px;
+}
+
+.summary-box p {
+  font-weight: 600;
+  color: gray;
+}
+
+/* ===============================
+   LOGIN & REGISTER PAGE
+================================= */
+.auth-container {
+  max-width: 400px;
+  margin: 80px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0px 8px 25px rgba(0,0,0,0.1);
+}
+
+.auth-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* ===============================
+   TABLE (If Needed Later)
+================================= */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+table th,
+table td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: center;
+}
+
+table th {
+  background: #1e40af;
+  color: white;
+}
+
+/* ===============================
+   RESPONSIVE DESIGN
+================================= */
+@media (max-width: 768px) {
+
+  .summary-container {
+    flex-direction: column;
+  }
+
+  body {
+    padding: 10px;
+  }
+
+  form {
+    width: 100%;
+  }
+}
+/* style.css */
+
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+}
+
+body {
+  background-color: #f4f6f8;
+  padding: 20px;
+}
+
+/* Headings */
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #1f2937;
+  font-size: 28px;
+}
+
+h3 {
+  margin-top: 30px;
+  margin-bottom: 10px;
+  color: #111827;
+  font-size: 22px;
+}
+
+/* Links */
+a {
+  text-decoration: none;
+  color: #2563eb;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+a:hover {
+  color: #1d4ed8;
+}
+
+/* Event & Member Cards */
+#eventList div,
+#membersList div {
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  padding: 15px 20px;
+  margin-bottom: 15px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#eventList div:hover,
+#membersList div:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+/* Event Titles */
+#eventList h3 {
+  font-size: 20px;
+  margin-bottom: 5px;
+  color: #111827;
+}
+
+/* Event Details */
+#eventList p {
+  margin: 5px 0;
+  line-height: 1.5;
+}
+
+/* Event Images */
+#eventList img {
+  margin-top: 10px;
+  border-radius: 5px;
+  border: 1px solid #e5e7eb;
+}
+
+/* Buttons */
+button {
+  padding: 8px 14px;
+  margin-top: 10px;
+  background-color: #ef4444;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+button:hover {
+  background-color: #b91c1c;
+  transform: scale(1.05);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+  }
+
+  h2 {
+    font-size: 24px;
+  }
+
+  h3 {
+    font-size: 20px;
+  }
+
+  #eventList img {
+    width: 100%;
+  }
+}
